@@ -5,13 +5,12 @@
   <img src="https://img.shields.io/badge/PyTorch-2.0+-red.svg" alt="PyTorch">
   <img src="https://img.shields.io/badge/Next.js-16+-black.svg" alt="Next.js">
   <img src="https://img.shields.io/badge/FastAPI-backend-teal.svg" alt="FastAPI">
-  <!-- <img src="https://img.shields.io/badge/CVPR-2026-orange.svg" alt="CVPR 2026"> -->
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License">
 </p>
 
 <p align="center">
-  <a href="https://cvpr-submission-frac-mas.vercel.app"><strong>Live Demo</strong></a> ·
-  <a href="https://cvpr-submission-frac-mas.vercel.app/rubric"><strong>Clinician Evaluation Rubric</strong></a> ·
+  <a href="https://frac-mas.vercel.app"><strong>Live Demo</strong></a> ·
+  <a href="https://frac-mas.vercel.app/rubric"><strong>Clinician Evaluation Rubric</strong></a> ·
   <a href="outputs/reports/diagnosis_report.pdf"><strong>Technical Report</strong></a>
 </p>
 
@@ -21,13 +20,13 @@ A modular medical imaging AI system for bone fracture detection combining a **4-
 
 ## Overview
 
-Frac-MAS is designed to assist healthcare professionals and patients in understanding bone fractures from X-ray images while maintaining the clinician as the final decision-maker. The system decomposes the diagnostic pipeline into four specialized agents — each independently verifiable — and routes every case through a LangGraph-orchestrated workflow that enforces evidence grounding and blind verification before any output reaches the user.
+MedAI is designed to assist healthcare professionals and patients in understanding bone fractures from X-ray images while maintaining the clinician as the final decision-maker. The system decomposes the diagnostic pipeline into four specialized agents — each independently verifiable — and routes every case through a LangGraph-orchestrated workflow that enforces evidence grounding and blind verification before any output reaches the user.
 
 ### Key Highlights
 
-- **89.3%** ensemble argmax accuracy on HBFMID-derived 8-class test set
+- **91.1%** ensemble argmax accuracy on HBFMID-derived 8-class test set (stacking)
 - **96.4%** fracture detection rate (stacking) on the Roboflow external dataset
-- **94.6%** confirmed-cohort accuracy after Critic Agent triage
+- **93.8%** confirmed-cohort accuracy after Critic Agent triage
 - **4-Model Core Ensemble** — MaxViT, HyperColumn-CBAM DenseNet-169, RAD-DINO, YOLOv26m-cls
 - **Two-pass Weighted Soft Voting + Stacking** meta-learner for disambiguation
 - **Conformal Prediction** — 92.0% empirical coverage at α = 0.10 with average set size 1.07
@@ -44,12 +43,12 @@ Frac-MAS is designed to assist healthcare professionals and patients in understa
 
 ## Links
 
-| Resource                    | URL                                                                                                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Live Website                | [cvpr-submission-frac-mas.vercel.app](https://cvpr-submission-frac-mas.vercel.app)                                                                       |
-| Code Repository             | [github.com/anonymous-submission-research/CVPR-Submission-2026-FRAC-MAS](https://github.com/anonymous-submission-research/CVPR-Submission-2026-FRAC-MAS) |
-| Clinician Evaluation Rubric | [cvpr-submission-frac-mas.vercel.app/rubric](https://cvpr-submission-frac-mas.vercel.app/rubric)                                                         |
-| Technical Report PDF        | [`outputs/reports/diagnosis_report.pdf`](outputs/reports/diagnosis_report.pdf)                                                                         |
+| Resource                    | URL                                                                                                                                                      |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Live Website                | [frac-mas.vercel.app](https://frac-mas.vercel.app)                                                                       |
+| Code Repository             | [github.com/anonymous-submission-research/FRAC-MAS](https://github.com/anonymous-submission-research/FRAC-MAS) |
+| Clinician Evaluation Rubric | [frac-mas.vercel.app/rubric](https://frac-mas.vercel.app/rubric)                                                         |
+| Technical Report PDF        | [`outputs/reports/diagnosis_report.pdf`](outputs/reports/diagnosis_report.pdf)                                                                           |
 
 ## System Architecture
 
@@ -131,7 +130,7 @@ The system classifies X-ray images into **8 categories**:
 
 ## Model Architectures
 
-### Core Ensemble (CVPR 2026 Paper)
+### Core Ensemble (Technical Report)
 
 The paper ensemble consists of 4 models fine-tuned on the augmented HBFMID dataset and combined via two-pass weighted soft voting (or stacking):
 
@@ -253,6 +252,61 @@ The stacking ensemble correctly identifies all 6 fracture types unseen during tr
 | Spiral            | 7.4%              | 66.8%              |
 | Transverse        | 20.6%             | 58.5%              |
 
+## Component Ablation Study (LLM-Judged)
+
+The repository now includes a repeatable CLI pipeline for component-wise ablation with:
+
+- Two Likert ratings (1-5): technical accuracy and patient readability
+- Four explanation factors: technical, medical, correctness, patient readability
+- Arms: full system, MedGemma-only component, Gemini-vision component, llama3.2-vision:11b component
+- Artifacts: per-case JSON/JSONL, aggregate CSV, statistical report, and publication-ready plots
+
+### Scripts
+
+- `scripts/evaluation/run_component_ablation.py`
+- `scripts/evaluation/analyze_component_ablation.py`
+
+### Required Environment
+
+- For MedGemma component: `MEDGEMMA_API_TOKEN` (or `HF_TOKEN`) and optionally `MEDGEMMA_SPACES_URL`
+- For Gemini judging/component: `GEMINI_API_KEY`
+- For LLaMA vision arm (Ollama): local Ollama server with `llama3.2-vision:11b` pulled
+
+### Example: Pilot Run (small subset)
+
+```bash
+python scripts/evaluation/run_component_ablation.py \
+  --test-csv balanced_augmented_dataset/test.csv \
+  --checkpoints ./models \
+  --models maxvit,yolo,hypercolumn_cbam_densenet169,rad_dino \
+  --max-samples 20 \
+  --judge-provider gemini \
+  --judge-model gemini-2.5-flash-lite \
+  --llama-model llama3.2-vision:11b \
+  --arms full_system,medgemma,gemini_vision,llama_vision
+```
+
+### Example: Analyze a Run
+
+```bash
+python scripts/evaluation/analyze_component_ablation.py \
+  --run-dir outputs/ablation/<run_id>
+```
+
+### Outputs
+
+For each run at `outputs/ablation/<run_id>/`:
+
+- `per_case.jsonl`
+- `per_case.json`
+- `run_meta.json`
+- `summary/aggregate_summary.csv`
+- `summary/statistical_report.json`
+- `figures/technical_likert_ci.png`
+- `figures/patient_readability_likert_ci.png`
+- `figures/technical_distribution.png`
+- `figures/patient_readability_distribution.png`
+
 MaxViT isolates fracture lines; HyperColumn-CBAM captures structural context. The 6×–25× spatial coverage difference explains the complementarity and ensemble gain.
 
 ### Human Validation (3 Orthopedic Surgeons)
@@ -267,25 +321,25 @@ MaxViT isolates fracture lines; HyperColumn-CBAM captures structural context. Th
 ## Project Structure
 
 ```
-CVPR-Submission-2026-FRAC-MAS/
+FRAC-MAS/
 │
 ├──  website/                          # Next.js 16 + React 19 web interface (Vercel)
 │   ├──  src/app/                      # App Router pages (diagnose/, rubric/, api/)
 │   ├──  src/components/              # Reusable UI components (Shadcn, Radix, Recharts)
 │   ├──  package.json                 # Next.js, Tailwind CSS, framer-motion, chart.js
-│   ├──  fracmas_diagnosis_report.pdf   # Comprehensive technical report
+│   ├──  medai_diagnosis_report.pdf   # Comprehensive technical report
 │   └──  README.md
 │
 ├──  backend_hf/                       # FastAPI backend (Hugging Face Spaces / Docker)
 │   ├──  app.py                        # FastAPI app: /diagnose, /chat, /report endpoints
-│   ├──  fracmas_agent_module.py         # Self-contained MedGemma Critic + consensus logic
+│   ├──  medai_agent_module.py         # Self-contained MedGemma Critic + consensus logic
 │   ├──  patient_agent_graph.py        # LangGraph-based Patient Interface Agent workflow
 │   ├──  report_generator.py           # ReportLab multi-page PDF report generator
 │   ├──  shared.py                     # Shared state (IMAGE_STORE, CLASS_NAMES)
 │   └──  requirements.txt
 │
 ├──  src/
-│   └──  fracmas/
+│   └──  medai/
 │       ├──  app.py                    # Streamlit application (local use / experimentation)
 │       ├──  agents/                   # Modular agent implementations
 │       │   ├── diagnostic_agent.py      # Single-model inference
@@ -315,7 +369,7 @@ CVPR-Submission-2026-FRAC-MAS/
 │   │   ├── evaluate_fracatlas.py        # FracAtlas external validation
 │   │   ├── evaluate_roboflow.py         # Roboflow external validation
 │   │   ├── evaluate_critic.py           # Critic Agent evaluation on test set
-│   │   └── evaluate_fracmas_mamba.py
+│   │   └── evaluate_medai_mamba.py
 │   ├──  inference/
 │   │   ├── inspect_images.py            # Per-image per-model logits + Grad-CAM export
 │   │   └── run_xfmamba_inference.py
@@ -395,8 +449,8 @@ CVPR-Submission-2026-FRAC-MAS/
 
 ```bash
 # Clone the repository
-git clone https://github.com/anonymous-submission-research/CVPR-Submission-2026-FRAC-MAS.git
-cd CVPR-Submission-2026-FRAC-MAS
+git clone https://github.com/anonymous-submission-research/FRAC-MAS.git
+cd FRAC-MAS
 
 # Create virtual environment
 python -m venv venv
@@ -461,7 +515,7 @@ Key endpoints:
 ### Running the Streamlit App (Local / Experimentation)
 
 ```bash
-streamlit run src/fracmas/app.py
+streamlit run src/medai/app.py
 # Opens at http://localhost:8501
 ```
 
@@ -621,7 +675,7 @@ Pages: `/` (landing), `/diagnose` (inference UI with per-model Grad-CAM toggle),
 cd website && npm run build && npm start
 ```
 
-Deployed on **Vercel** at [cvpr-submission-frac-mas.vercel.app](https://cvpr-submission-frac-mas.vercel.app).
+Deployed on **Vercel** at [frac-mas.vercel.app](https://frac-mas.vercel.app).
 
 ### Backend (`backend_hf/`)
 

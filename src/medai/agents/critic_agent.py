@@ -1,4 +1,5 @@
 import logging
+import os
 import re
 from typing import Dict, Any, Optional, List
 from PIL import Image
@@ -50,6 +51,8 @@ class CriticAgent:
         logger.info(f"Critic Agent response: {response_text}")
 
         parsed_result = self._parse_response(response_text)
+        approve_threshold = float(os.getenv("MEDGEMMA_CRITIC_APPROVE_THRESHOLD", "0.55"))
+        reject_threshold = float(os.getenv("MEDGEMMA_CRITIC_REJECT_THRESHOLD", "0.35"))
 
         # Backward-compatible fields and conservative flagging heuristic:
         # - flag if VLM explicitly rejects the ensemble ('no')
@@ -58,7 +61,14 @@ class CriticAgent:
         # - OR if the VLM responds 'uncertain'
         vlad = parsed_result.get("top_diagnosis")
         vconf = parsed_result.get("top_confidence", parsed_result.get("confidence", 0.0))
-        verdict = parsed_result.get("verdict", "uncertain")
+        verdict = str(parsed_result.get("verdict", "uncertain")).lower()
+        if verdict not in {"yes", "no", "uncertain"}:
+            verdict = "uncertain"
+        if verdict == "uncertain":
+            if prediction_confidence >= approve_threshold:
+                verdict = "yes"
+            elif prediction_confidence <= reject_threshold:
+                verdict = "no"
 
         flagged = False
         if verdict == "no" or verdict == "uncertain":

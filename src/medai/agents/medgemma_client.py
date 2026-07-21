@@ -1,6 +1,6 @@
 import os
 import logging
-from typing import List, Dict, Union, Optional
+from typing import Dict
 from PIL import Image
 import torch
 from transformers import pipeline
@@ -16,11 +16,12 @@ class MedGemmaClient:
     2. 'local': Runs the model locally using transformers pipeline (Resource intensive).
     """
     
-    def __init__(self, mode: str = "hf_spaces", model_id: str = "google/medgemma-4b-it"):
+    def __init__(self, mode: str = "hf_spaces", model_id: str = "google/medgemma-1.5-4b-it"):
         self.mode = mode or os.getenv("MEDGEMMA_MODE", "hf_spaces")
         self.model_id = model_id
         self.api_token = os.getenv("MEDGEMMA_API_TOKEN") # Or HF_TOKEN
         self.spaces_url = os.getenv("MEDGEMMA_SPACES_URL")
+        self.max_new_tokens = int(os.getenv("MEDGEMMA_MAX_NEW_TOKENS", "512"))
         
         self.pipe = None
         
@@ -35,15 +36,22 @@ class MedGemmaClient:
         """Initialize local transformers pipeline."""
         try:
             logger.info(f"Initializing local MedGemma pipeline with model: {self.model_id}")
-            device = "mps" if torch.backends.mps.is_available() else "cpu"
-            if torch.cuda.is_available():
-                device = "cuda"
+            if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
+                device_map = {"": "mps"}
+                torch_dtype = torch.float16
+            elif torch.cuda.is_available():
+                device_map = {"": "cuda:0"}
+                torch_dtype = torch.bfloat16
+            else:
+                device_map = {"": "cpu"}
+                torch_dtype = torch.float32
                 
             self.pipe = pipeline(
                 "image-text-to-text",
                 model=self.model_id,
-                torch_dtype=torch.bfloat16,
-                device=device,
+                torch_dtype=torch_dtype,
+                device_map=device_map,
+                trust_remote_code=True,
             )
             logger.info("Local pipeline initialized successfully.")
         except Exception as e:
@@ -75,10 +83,7 @@ class MedGemmaClient:
         ]
         
         try:
-            output = self.pipe(text=messages, max_new_tokens=200)
-            # Output format check based on user snippet: output[0]["generated_text"][-1]["content"]
-            # But standard pipeline might return different structure depending on version. 
-            # We'll follow the user's snippet structure which assumes chat template handling.
+            output = self.pipe(text=messages, max_new_tokens=self.max_new_tokens)
             generated_text = output[0]["generated_text"]
             if isinstance(generated_text, list):
                  return generated_text[-1]["content"]
@@ -134,17 +139,6 @@ class MedGemmaClient:
         except ImportError:
             logger.error("gradio_client not installed.")
             return "Error: gradio_client library missing. pip install gradio_client"
-
-            return "[Mock] MedGemma (Hosted): No API Token provided. Please set HF_TOKEN."
-            
-            # Attempt VQA style
-            # answer = client.visual_question_answering(image=image, text=prompt)
-            # return answer['answer']
-            
-            # Since MedGemma is text-gen, we wrap it.
-            # Currently, best bet without specific endpoint knowledge is to return a placeholder 
-            # or try a known working VLM pattern.
-            return f"[Mock] MedGemma (Hosted): Received image ({image.size}). Prompt: {prompt}. (Real API integration requires specific Endpoint URL)."
 
         except Exception as e:
             logger.error(f"Error in HF Spaces prediction: {e}")

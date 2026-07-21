@@ -11,13 +11,13 @@ import {
 
 // ── shared typography helpers ─────────────────────────────────────
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-xs font-semibold tracking-widest uppercase text-teal-400 mb-2">
+  <p className="text-sm font-bold tracking-widest uppercase text-teal-400 mb-2">
     {children}
   </p>
 );
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl md:text-3xl font-bold text-slate-100">{children}</h2>
+  <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-100">{children}</h2>
 );
 
 const FigCaption = ({
@@ -27,7 +27,7 @@ const FigCaption = ({
   num: string;
   children: React.ReactNode;
 }) => (
-  <p className="mt-3 text-sm text-slate-400 leading-relaxed">
+  <p className="mt-3 text-sm lg:text-base text-slate-400 leading-relaxed">
     <span className="font-semibold text-slate-300">Figure {num}.</span>{" "}
     {children}
   </p>
@@ -40,7 +40,7 @@ const TableCaption = ({
   num: string;
   children: React.ReactNode;
 }) => (
-  <p className="mb-3 text-sm text-slate-400 leading-relaxed text-center">
+  <p className="mb-3 text-sm lg:text-base text-slate-400 leading-relaxed text-center">
     <span className="font-semibold text-slate-300">Table {num}.</span>{" "}
     {children}
   </p>
@@ -56,10 +56,10 @@ const StatCard = ({
   label: string;
   sub?: string;
 }) => (
-  <div className="border border-slate-700 bg-slate-900/60 rounded-lg p-5 text-center space-y-1">
-    <p className="text-3xl font-extrabold text-teal-400">{value}</p>
-    <p className="text-sm font-medium text-slate-200">{label}</p>
-    {sub && <p className="text-xs text-slate-500">{sub}</p>}
+  <div className="border border-slate-700 bg-slate-900/60 rounded-lg p-6 text-center space-y-2">
+    <p className="text-4xl lg:text-5xl font-extrabold text-teal-400">{value}</p>
+    <p className="text-base lg:text-lg font-medium text-slate-200">{label}</p>
+    {sub && <p className="text-xs lg:text-sm text-slate-500">{sub}</p>}
   </div>
 );
 
@@ -75,17 +75,17 @@ const AgentCard = ({
   role: string;
   desc: string;
 }) => (
-  <div className="border border-slate-700 bg-slate-900/60 rounded-lg p-5 space-y-3">
-    <div className="flex items-start gap-3">
-      <span className="flex-shrink-0 h-7 w-7 rounded bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-xs font-bold text-teal-400">
+  <div className="border border-slate-700 bg-slate-900/60 rounded-lg p-6 space-y-4">
+    <div className="flex items-center gap-3">
+      <span className="flex-shrink-0 h-9 w-9 rounded bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-sm font-bold text-teal-400">
         A{number}
       </span>
       <div>
-        <p className="font-semibold text-slate-100">{name}</p>
-        <p className="text-xs text-teal-400 font-medium">{role}</p>
+        <p className="font-bold text-base lg:text-lg text-slate-100">{name}</p>
+        <p className="text-xs lg:text-sm text-teal-400 font-medium">{role}</p>
       </div>
     </div>
-    <p className="text-sm text-slate-400 leading-relaxed">{desc}</p>
+    <p className="text-base text-slate-300 leading-relaxed">{desc}</p>
   </div>
 );
 
@@ -93,16 +93,11 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-slate-950 text-slate-300">
       {/* ── Header ── */}
-      <header className="px-6 lg:px-12 h-16 flex items-center justify-between border-b border-slate-800 bg-slate-950/90 backdrop-blur-sm sticky top-0 z-50">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold tracking-widest uppercase text-teal-400 border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 rounded">
-            CVPR 2026
-          </span>
-          <span className="hidden sm:block text-sm font-semibold text-slate-200">
-            Frac-MAS
-          </span>
+      <header className="relative px-6 lg:px-12 h-16 flex items-center justify-between border-b border-slate-800 bg-slate-950/90 backdrop-blur-sm sticky top-0 z-50">
+        <div className="flex items-center gap-2 font-bold text-slate-100 text-lg tracking-tight">
+          <span className="text-teal-400 font-extrabold">FRAC-MAS</span>
         </div>
-        <nav className="hidden md:flex gap-6 text-sm text-slate-400">
+        <nav className="hidden md:flex gap-6 text-sm text-slate-400 absolute left-1/2 -translate-x-1/2">
           <a
             href="#abstract"
             className="hover:text-slate-200 transition-colors"
@@ -141,16 +136,15 @@ export default function Home() {
       <main className="flex-1">
         {/* ── Hero / Title ── */}
         <section className="py-16 px-6 lg:px-12 border-b border-slate-800">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <p className="text-xs font-semibold tracking-widest uppercase text-teal-400">
-              CVPR 2026 Workshop Submission
+          <div className="max-w-7xl mx-auto text-center space-y-6">
+            <p className="text-sm lg:text-base font-bold tracking-widest uppercase text-teal-400">
+              Technical Report
             </p>
-            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight text-slate-100">
-              Bridging the Break: A Multi-Agent Framework for
-              <br className="hidden md:block" /> Human-Verified Orthopedic
-              Diagnosis
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-slate-100">
+              FRAC-MAS: Fracture Radiograph Analysis using
+              <br className="hidden md:block" /> Conformal Multi-Agent System
             </h1>
-            <p className="text-base text-slate-400">Anonymous Authors</p>
+            <p className="text-lg lg:text-xl text-slate-400">Anonymous Authors</p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link href="/diagnose">
                 <Button className="bg-teal-600 hover:bg-teal-700 text-white gap-2">
@@ -158,7 +152,7 @@ export default function Home() {
                 </Button>
               </Link>
               <a
-                href="https://github.com/anonymous-submission-research/CVPR-Submission-2026-FRAC-MAS"
+                href="https://github.com/anonymous-submission-research/FRAC-MAS"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -183,11 +177,11 @@ export default function Home() {
 
         {/* ── Key Numbers ── */}
         <section className="py-10 px-6 lg:px-12 border-b border-slate-800 bg-slate-900/30">
-          <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
             <StatCard
-              value="89.3%"
+              value="91.1%"
               label="Ensemble Accuracy"
-              sub="8-class HBFMID test set"
+              sub="8-class HBFMID test set (stacking)"
             />
             <StatCard
               value="96.4%"
@@ -212,9 +206,9 @@ export default function Home() {
           id="abstract"
           className="py-14 px-6 lg:px-12 border-b border-slate-800"
         >
-          <div className="max-w-3xl mx-auto space-y-4">
+          <div className="max-w-7xl mx-auto space-y-6">
             <SectionLabel>Abstract</SectionLabel>
-            <p className="text-slate-300 leading-relaxed text-base">
+            <p className="text-slate-300 leading-relaxed text-lg md:text-xl font-light">
               Accurate interpretation of X-ray images is essential for fracture
               diagnosis and management. However, this task remains challenging
               due to complex fracture patterns, variability in clinical
@@ -222,21 +216,21 @@ export default function Home() {
               ensemble of four fine-tuned models (HyperColumn-CBAM DenseNet-169,
               MaxViT, RAD-DINO, and YOLOv26m-cls) alongside four agents:
               Knowledge, Critic, Educational, and Patient Interface, each
-              addressing distinct clinical deployment risks — accessibility,
-              hallucination, false confidence, and interpretability.
+              addressing distinct clinical deployment risks — hallucination,
+              false confidence, interpretability, and accessibility.
             </p>
-            <p className="text-slate-300 leading-relaxed text-base">
-              Our results (68.2% of responses scoring ≥ 4 for layperson
-              readability) confirm that the multi-agent pipeline effectively
-              bridges raw classification outputs and patient-friendly
-              explanations. The modest AUC on FracAtlas confirms that features
-              from hand and wrist X-rays do not transfer robustly to femoral
-              neck or vertebral fractures — bridging this gap will require
-              multi-anatomy training data and explicit domain adaptation. The
-              system enables patients to better understand their orthopedic
-              ailments and assists in identifying fractures in
-              resource-constrained settings, acting as a complementary
-              diagnostic aid for medical professionals.
+            <p className="text-slate-300 leading-relaxed text-lg md:text-xl font-light">
+              The results underscore the pipeline&apos;s efficacy in distilling
+              technical fracture data into summaries that patients can easily
+              understand and act upon. The modest AUC while validating the
+              system on an external dataset like FracAtlas confirms that
+              features from hand and wrist X-rays do not transfer robustly to
+              femoral neck or vertebral fractures. Bridging this gap will
+              require multi-anatomy training data and explicit domain adaptation
+              strategies. Ultimately, our system, Frac-MAS, enables patients to better
+              understand their orthopedic ailments and assists in identifying
+              fractures in resource-constrained settings, acting as a
+              complementary diagnostic aid for medical professionals.
             </p>
           </div>
         </section>
@@ -246,7 +240,7 @@ export default function Home() {
           id="methods"
           className="py-14 px-6 lg:px-12 border-b border-slate-800 bg-slate-900/30"
         >
-          <div className="max-w-5xl mx-auto space-y-6">
+          <div className="max-w-7xl mx-auto space-y-6">
             <div>
               <SectionLabel>System Architecture</SectionLabel>
               <SectionTitle>
@@ -277,7 +271,7 @@ export default function Home() {
           id="contributions"
           className="py-14 px-6 lg:px-12 border-b border-slate-800"
         >
-          <div className="max-w-5xl mx-auto space-y-8">
+          <div className="max-w-7xl mx-auto space-y-8">
             <div>
               <SectionLabel>Contributions</SectionLabel>
               <SectionTitle>Three Core Technical Contributions</SectionTitle>
@@ -292,7 +286,7 @@ export default function Home() {
                 {
                   num: "02",
                   title: "Multi-Agent Clinical Decision Support",
-                  desc: "A four-agent workflow (Patient Interface, Knowledge, Critic, Educational) addressing accessibility, hallucination, false confidence, and interpretability. The Critic Agent performs blind two-step post-hoc verification, flagging ambiguous cases for human review. Post-Critic accuracy improves from 89.3% to 94.6%.",
+                  desc: "A four-agent workflow (Patient Interface, Knowledge, Critic, Educational) addressing accessibility, hallucination, false confidence, and interpretability. The Critic Agent performs blind two-step post-hoc verification, flagging ambiguous cases for human review. Post-Critic accuracy improves from 91.1% to 93.8%.",
                 },
                 {
                   num: "03",
@@ -302,15 +296,15 @@ export default function Home() {
               ].map((c) => (
                 <div
                   key={c.num}
-                  className="border border-slate-700 bg-slate-900/60 rounded-lg p-6 space-y-3"
+                  className="border border-slate-700 bg-slate-900/60 rounded-lg p-6 space-y-4"
                 >
-                  <p className="text-3xl font-black text-teal-500/30 leading-none">
+                  <p className="text-4xl font-black text-teal-500/30 leading-none">
                     {c.num}
                   </p>
-                  <h3 className="text-base font-semibold text-slate-100">
+                  <h3 className="text-lg lg:text-xl font-bold text-slate-100">
                     {c.title}
                   </h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-base text-slate-300 leading-relaxed">
                     {c.desc}
                   </p>
                 </div>
@@ -321,13 +315,13 @@ export default function Home() {
 
         {/* ── Model Ensemble ── */}
         <section className="py-14 px-6 lg:px-12 border-b border-slate-800 bg-slate-900/30">
-          <div className="max-w-5xl mx-auto space-y-8">
+          <div className="max-w-7xl mx-auto space-y-8">
             <div>
               <SectionLabel>Methodology</SectionLabel>
               <SectionTitle>Model Ensemble Design</SectionTitle>
             </div>
             <div className="grid md:grid-cols-2 gap-10 items-start">
-              <div className="space-y-4 text-sm text-slate-400 leading-relaxed">
+              <div className="space-y-4 text-base lg:text-lg text-slate-300 leading-relaxed">
                 <p>
                   Fractures vary widely in appearance — from hairline cracks to
                   full structural breaks. Our system employs an ensemble of four
@@ -353,7 +347,7 @@ export default function Home() {
                     },
                   ].map((m) => (
                     <li key={m.name} className="flex gap-2">
-                      <ChevronRight className="h-4 w-4 text-teal-500 flex-shrink-0 mt-0.5" />
+                      <ChevronRight className="h-5 w-5 text-teal-500 flex-shrink-0 mt-1" />
                       <span>
                         <span className="font-semibold text-slate-300">
                           {m.name}:{" "}
@@ -453,13 +447,13 @@ export default function Home() {
 
         {/* ── Multi-Agent System ── */}
         <section className="py-14 px-6 lg:px-12 border-b border-slate-800">
-          <div className="max-w-5xl mx-auto space-y-8">
+          <div className="max-w-7xl mx-auto space-y-8">
             <div>
               <SectionLabel>
-                FRAC-MAS: Fracture Radiograph Analysis using Conformal Multi-Agent System
+                Frac-MAS — Multi-Agent Clinical Decision Support System
               </SectionLabel>
               <SectionTitle>Four-Agent Workflow</SectionTitle>
-              <p className="mt-2 text-sm text-slate-400 max-w-2xl">
+              <p className="mt-2 text-base lg:text-lg text-slate-300 max-w-2xl">
                 Every case is routed through a structured four-agent pipeline
                 with clear handoffs, each targeting a specific clinical
                 deployment risk.
@@ -482,7 +476,7 @@ export default function Home() {
                 number="3"
                 name="Critic Agent"
                 role="Blind verification & triage"
-                desc="Two-step blind-first protocol: (1) independent assessment of the radiograph, then (2) evaluate the ensemble label. Flags cases for human review when it rejects the ensemble, disagrees with confidence ≥ 0.6, or detects statistical ambiguity. Improves confirmed accuracy from 89.3% → 94.6%."
+                desc="Two-step blind-first protocol: (1) independent assessment of the radiograph, then (2) evaluate the ensemble label. Flags cases for human review when it rejects the ensemble, disagrees with confidence ≥ 0.6, or detects statistical ambiguity. Improves confirmed accuracy from 91.1% → 93.8%."
               />
               <AgentCard
                 number="4"
@@ -499,7 +493,7 @@ export default function Home() {
           id="results"
           className="py-14 px-6 lg:px-12 border-b border-slate-800 bg-slate-900/30"
         >
-          <div className="max-w-5xl mx-auto space-y-12">
+          <div className="max-w-7xl mx-auto space-y-12">
             <div>
               <SectionLabel>Results & Analysis</SectionLabel>
               <SectionTitle>Quantitative Evaluation</SectionTitle>
@@ -657,24 +651,24 @@ export default function Home() {
                       </thead>
                       <tbody className="divide-y divide-slate-800">
                         {[
-                          { metric: "Raw ensemble accuracy", value: "89.3%" },
+                          { metric: "Raw ensemble accuracy", value: "91.1%" },
                           {
                             metric: "Confirmed accuracy (post-Critic)",
-                            value: "94.6%",
+                            value: "93.8%",
                             highlight: true,
                           },
                           {
                             metric: "Safety margin (confirmed vs. raw)",
-                            value: "+5.3 pp",
+                            value: "+2.7 pp",
                             highlight: true,
                           },
                           {
                             metric: "Auto-confirmed / total",
-                            value: "92 / 112 (82%)",
+                            value: "97 / 112 (86.6%)",
                           },
                           {
                             metric: "Flagged uncertain / total",
-                            value: "20 / 112 (18%)",
+                            value: "15 / 112 (13.4%)",
                           },
                         ].map((row) => (
                           <tr
@@ -700,7 +694,7 @@ export default function Home() {
                   </div>
                   <p className="text-xs text-slate-500 leading-relaxed">
                     The Critic concentrates a high-confidence confirmed set
-                    (82%) and isolates a compact uncertain cohort (18%) for
+                    (86.6%) and isolates a compact uncertain cohort (13.4%) for
                     clinician review, without issuing hard automatic rejections.
                   </p>
                 </div>
@@ -711,11 +705,11 @@ export default function Home() {
 
         {/* ── Human Validation ── */}
         <section className="py-14 px-6 lg:px-12 border-b border-slate-800">
-          <div className="max-w-5xl mx-auto space-y-8">
+          <div className="max-w-7xl mx-auto space-y-8">
             <div>
               <SectionLabel>Human Validation</SectionLabel>
               <SectionTitle>Clinician Reader Study</SectionTitle>
-              <p className="mt-2 text-sm text-slate-400 max-w-2xl">
+              <p className="mt-2 text-base lg:text-lg text-slate-300 max-w-2xl">
                 Three practicing orthopedic surgeons evaluated system outputs
                 using the Frac-MAS grading protocol. Each rater first provided a
                 blind diagnosis, then reviewed the AI output and scored it on a
@@ -769,7 +763,7 @@ export default function Home() {
                   </tbody>
                 </table>
               </div>
-              <div className="space-y-3 text-sm text-slate-400 leading-relaxed">
+              <div className="space-y-3 text-base lg:text-lg text-slate-300 leading-relaxed">
                 <p>
                   The system demonstrates strong alignment with clinical
                   standards. Fleiss&apos; Kappa indicates{" "}
@@ -802,14 +796,14 @@ export default function Home() {
 
         {/* ── Conformal Prediction Details ── */}
         <section className="py-14 px-6 lg:px-12 border-b border-slate-800 bg-slate-900/30">
-          <div className="max-w-5xl mx-auto space-y-6">
+          <div className="max-w-7xl mx-auto space-y-6">
             <div>
               <SectionLabel>Statistical Rigor</SectionLabel>
               <SectionTitle>
                 Conformal Prediction &amp; Differential Diagnosis
               </SectionTitle>
             </div>
-            <div className="grid md:grid-cols-2 gap-8 text-sm text-slate-400 leading-relaxed">
+            <div className="grid md:grid-cols-2 gap-8 text-base lg:text-lg text-slate-300 leading-relaxed">
               <div className="space-y-3">
                 <p>
                   Rather than a single hard classification, the system wraps
@@ -962,7 +956,7 @@ export default function Home() {
 
         {/* ── Links ── */}
         <section className="py-14 px-6 lg:px-12 bg-slate-900/30">
-          <div className="max-w-5xl mx-auto space-y-6">
+          <div className="max-w-7xl mx-auto space-y-6">
             <div className="text-center">
               <SectionLabel>Resources</SectionLabel>
               <SectionTitle>Code, Demo &amp; Protocol</SectionTitle>
@@ -979,7 +973,7 @@ export default function Home() {
                 </p>
               </Link>
               <a
-                href="https://github.com/anonymous-submission-research/CVPR-Submission-2026-FRAC-MAS"
+                href="https://github.com/anonymous-submission-research/FRAC-MAS"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group border border-slate-700 bg-slate-900/60 hover:border-slate-500 hover:bg-slate-800/60 rounded-lg p-6 text-center space-y-2 transition-all"
@@ -1006,7 +1000,7 @@ export default function Home() {
       </main>
 
       <footer className="py-6 border-t border-slate-800 text-center text-slate-500 text-xs">
-        <p>© 2026 Anonymous Authors · CVPR 2026 Workshop Submission</p>
+        <p>© 2026 Anonymous Authors · FRAC-MAS Project</p>
       </footer>
     </div>
   );

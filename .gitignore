@@ -47,6 +47,7 @@ updated_models/
 
 # Outputs
 outputs/analysis
+outputs/ablation/
 
 wandb/
 # website/

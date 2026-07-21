@@ -1,7 +1,7 @@
 task: classify
 mode: train
-model: /Users/tirath/Documents/Projects/acm_hardik/models/yolo26m-cls.pt
-data: /Users/tirath/Documents/Projects/acm_hardik/data/balanced_augmented_dataset
+model: ./models/yolo26m-cls.pt
+data: ./data/balanced_augmented_dataset
 epochs: 10
 time: null
 patience: 15
@@ -12,7 +12,7 @@ save_period: -1
 cache: false
 device: mps
 workers: 8
-project: /Users/tirath/Documents/Projects/acm_hardik/outputs/yolo_cls_finetune
+project: ./outputs/yolo_cls_finetune
 name: yolo_cls_ft
 exist_ok: false
 pretrained: true
@@ -106,4 +106,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: botsort.yaml
-save_dir: /Users/tirath/Documents/Projects/acm_hardik/outputs/yolo_cls_finetune/yolo_cls_ft
+save_dir: ./outputs/yolo_cls_finetune/yolo_cls_ft

@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FRAC-MAS: Fracture Radiograph Analysis using Conformal Multi-Agent System",
+  title: "Frac-MAS — Multi-Agent Clinical Decision Support System",
   description:
-    "A multi-agent framework for human-verified orthopedic fracture diagnosis combining ensemble deep learning, Grad-CAM explainability, RAG-grounded knowledge, and conformal prediction. CVPR 2026.",
+    "A multi-agent framework for human-verified orthopedic fracture diagnosis combining ensemble deep learning, Grad-CAM explainability, RAG-grounded knowledge, and conformal prediction.",
 };
 
 export default function RootLayout({
@@ -24,9 +24,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         {children}
       </body>

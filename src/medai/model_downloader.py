@@ -7,9 +7,13 @@ import os
 import streamlit as st
 import requests
 from pathlib import Path
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # Hugging Face Hub configuration
-HF_REPO_ID = "ACM-Research-DJSCE/medai-fracture-models"
+HF_REPO_ID = os.getenv("HF_REPO_ID", "anonymous-submission-research/medai-fracture-models")
 HF_BASE_URL = f"https://huggingface.co/{HF_REPO_ID}/resolve/main"
 
 # Model configuration with Hugging Face URLs
