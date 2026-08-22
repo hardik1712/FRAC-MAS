@@ -46,7 +46,7 @@ MedAI is designed to assist healthcare professionals and patients in understandi
 | Resource                    | URL                                                                                                                                                      |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Live Website                | [frac-mas.vercel.app](https://frac-mas.vercel.app)                                                                       |
-| Code Repository             | [github.com/anonymous-submission-research/FRAC-MAS](https://github.com/anonymous-submission-research/FRAC-MAS) |
+| Code Repository             | [github.com/hardik1712/FRAC-MAS](https://github.com/anonymous-submission-research/FRAC-MAS) |
 | Clinician Evaluation Rubric | [frac-mas.vercel.app/rubric](https://frac-mas.vercel.app/rubric)                                                         |
 | Technical Report PDF        | [`outputs/reports/diagnosis_report.pdf`](outputs/reports/diagnosis_report.pdf)                                                                           |
 
